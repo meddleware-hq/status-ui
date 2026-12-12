@@ -6,6 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Meddleware — Service Status</title>
     <meta name="description" content="Live status of Meddleware platform services." />
+    <!-- The platform's updates feed (autodiscovery), in the three forms the content hub serves. -->
+    <link rel="alternate" type="application/rss+xml" title="Meddleware updates (RSS)" href="https://feeds.meddleware.dev/public/v1/feed.xml" />
+    <link rel="alternate" type="application/feed+json" title="Meddleware updates (JSON Feed)" href="https://feeds.meddleware.dev/public/v1/feed.json" />
+    <link rel="alternate" type="application/atom+xml" title="Meddleware updates (Atom)" href="https://feeds.meddleware.dev/public/v1/feed.atom" />
     <!-- The Content-Security-Policy is the response header (Dockerfile CSP, served by static-server
          with a per-response script nonce). No <meta> CSP: browsers enforce every policy, and an edge
          can only add its nonce to the header one (Cloudflare JavaScript Detections). -->

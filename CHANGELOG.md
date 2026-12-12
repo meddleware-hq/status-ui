@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.37] - 2026-12-12
+
+- The head advertises the platform's updates feed (RSS, JSON Feed and Atom) for autodiscovery (FU-0188).
+
 ## [0.1.36] - 2026-12-10
 
 ## [0.1.35] - 2026-12-05
