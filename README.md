@@ -46,6 +46,12 @@ bundle's cache header, `/THIRD_PARTY_LICENSES`, the SPA fallback.
 In production, nginx routes `/api/` to platform-probe on the same hostname, so `VITE_API_BASE`
 stays empty (the default).
 
+## Run, upgrade and back up
+
+- **Run.** The image is a static file server (`static-server`) holding the built page; it needs no configuration, no database and no secret, and runs as a non-root user with a read-only root file system. The page calls `/api/status` on its own origin, so put it and [`platform-probe`](https://github.com/meddleware-org/platform-probe) behind one hostname and route `/api/` to the probe (the manifests in `k8s/base/apps/status` of the workspace show the shape). `scripts/smoke.sh <image>` is the quickest check that a container is healthy.
+- **Upgrade.** Replace the image by its new digest (after the `cosign verify` below) and restart; there is no state to migrate, and an old and a new replica can run side by side because the bundle's file names carry a content hash. Roll back by pointing at the previous digest.
+- **Back up.** Nothing: the page holds no data. The source and the signed images are the backup; the live status itself belongs to `platform-probe`, which keeps none either.
+
 ## Verifying published images
 
 Images are multi-arch, carry an SBOM + SLSA provenance, and are signed with keyless
