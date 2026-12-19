@@ -3,7 +3,7 @@
 ## Identity
 
 A display-only Vue 3 SPA. All health truth lives in
-[`platform-probe`](https://github.com/meddleware-org/platform-probe) — this page just renders
+[`platform-probe`](https://github.com/meddleware-hq/platform-probe) — this page just renders
 the snapshot it receives.
 
 ## Architectural invariants

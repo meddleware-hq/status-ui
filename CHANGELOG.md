@@ -203,7 +203,7 @@ _Also takes `@meddleware/web-utils` 0.0.4, so a group named "Identity & Access" 
 ### Added
 
 - Initial Vue 3 SPA consuming `/api/status` from
-  [`platform-probe`](https://github.com/meddleware-org/platform-probe). Polls every 15 s,
+  [`platform-probe`](https://github.com/meddleware-hq/platform-probe). Polls every 15 s,
   renders capability-grouped status using `@meddleware/design-tokens` and `@meddleware/ui`.
 - `StatusBanner` — hero row: overall status dot + human label + snapshot timestamp.
 - `StatusDot` — small coloured indicator mapped to `operational`/`degraded`/`down`/`unknown`.
@@ -212,6 +212,6 @@ _Also takes `@meddleware/web-utils` 0.0.4, so a group named "Identity & Access" 
 - Error notice via `UiNotice` when polling fails.
 - `VITE_API_BASE` build arg for pointing at a remote probe (empty = same-origin in prod).
 - Multi-arch Docker image (`linux/amd64`, `linux/arm64`) built on
-  `quay.io/meddleware-org/static-server`, with SBOM, SLSA provenance, and keyless cosign
+  `quay.io/meddleware/static-server`, with SBOM, SLSA provenance, and keyless cosign
   signatures.
 - CI workflow: tag-triggered publish to quay.io, Docker Hub, and self-hosted registry.

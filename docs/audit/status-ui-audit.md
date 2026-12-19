@@ -8,12 +8,12 @@
 **Runtime targets:** browser   **Peer dependencies:** none
 **Build tool:** vite 8.3.3, @vitejs/plugin-vue 6.0.9, vue 3.5.43, vitest 5.0.3 (jsdom 30)   **Hosting:** container image (static-server 0.1.8) behind Cloudflare; no static host   **Embedding hosts:** none
 **VITE_\* inventory:** `VITE_API_BASE` only — base URL of the probe API, baked at build, default empty (same-origin), must be empty for the public image (F4); no per-network IDs; not a secret
-**Images:** `quay.io/meddleware-org/status-ui:0.1.20@sha256:8ec62b1b94764ad75843e2aea08b397f082e6907616d05e82a33678e06e8f115` (Docker Hub `meddleware/status-ui`, same digest; cosign keyless signature verified 2026-10-18 against the workflow-anchored identity, `verify-digests.sh` 16/16; best-effort self-hosted registry mirror, see F18). Superseded 0.1.19 was `sha256:9dd64c5f…2475`
-**Base images:** build `node:24-slim@sha256:0e0ff40c…f9b6`; runtime `quay.io/meddleware-org/static-server:0.1.8@sha256:e32cf42b…4000` (0.1.8; the 0.1.19 image deployed 2026-10-09 carried 0.1.7)
+**Images:** `quay.io/meddleware/status-ui:0.1.20@sha256:8ec62b1b94764ad75843e2aea08b397f082e6907616d05e82a33678e06e8f115` (Docker Hub `meddleware/status-ui`, same digest; cosign keyless signature verified 2026-10-18 against the workflow-anchored identity, `verify-digests.sh` 16/16; best-effort self-hosted registry mirror, see F18). Superseded 0.1.19 was `sha256:9dd64c5f…2475`
+**Base images:** build `node:24-slim@sha256:0e0ff40c…f9b6`; runtime `quay.io/meddleware/static-server:0.1.8@sha256:e32cf42b…4000` (0.1.8; the 0.1.19 image deployed 2026-10-09 carried 0.1.7)
 **Runtime user:** 65534:65534 (`USER`, `runAsNonRoot`)   **Runtime FS:** read-only root, nothing writable mounted
 **Deployed by:** `k8s/base/apps/status` via the overlay `k8s/clusters/meddleware-org/apps` (digest from `config/images.yaml`)
 **Build args:** `VITE_API_BASE` (public, empty) and `CSP` (the response-header policy) — none secret
-**Deployment status:** *(Latest, 2026-11-06 follow-up wave: `0.1.28` is released (CI green, signed) and deployed; pinned `sha256:7600fac4…7172` by consensus, the running pods' image digest equals it. It takes `@meddleware/ui` 0.1.39 where the app uses it and the Dependabot merges of 2026-11-06 (image bases, dev tools).)* *(Current, 2026-11-05: `0.1.27` is released (image, CI green, signed) and deployed; `config/images.yaml` pins `sha256:03899cf8…ef8b` by consensus (quay.io and Docker Hub agree, cosign valid) and the running pod's image digest equals it; the public host answers 200 and the rendered footer links to `https://meddleware.co.uk/legal/`. The text below is the earlier history, kept as written.)* image `quay.io/meddleware-org/status-ui` (+ Docker Hub; best-effort digest-preserving copy to the self-hosted registry, currently without credentials) serving `status.meddleware.co.uk` at 0.1.20 (`sha256:8ec62b1b…f115`; release tag `v0.1.20` = `fe94a6f`; released, signature verified and deployed 2026-10-18, rollout succeeded; 0.1.19 was deployed 2026-10-09; live headers and `/api/status` re-checked 2026-10-18; the snapshot lists Identity & Access, Container Registry and Chain Access → Chain index, all operational)
+**Deployment status:** *(Latest, 2026-11-06 follow-up wave: `0.1.28` is released (CI green, signed) and deployed; pinned `sha256:7600fac4…7172` by consensus, the running pods' image digest equals it. It takes `@meddleware/ui` 0.1.39 where the app uses it and the Dependabot merges of 2026-11-06 (image bases, dev tools).)* *(Current, 2026-11-05: `0.1.27` is released (image, CI green, signed) and deployed; `config/images.yaml` pins `sha256:03899cf8…ef8b` by consensus (quay.io and Docker Hub agree, cosign valid) and the running pod's image digest equals it; the public host answers 200 and the rendered footer links to `https://meddleware.co.uk/legal/`. The text below is the earlier history, kept as written.)* image `quay.io/meddleware/status-ui` (+ Docker Hub; best-effort digest-preserving copy to the self-hosted registry, currently without credentials) serving `status.meddleware.co.uk` at 0.1.20 (`sha256:8ec62b1b…f115`; release tag `v0.1.20` = `fe94a6f`; released, signature verified and deployed 2026-10-18, rollout succeeded; 0.1.19 was deployed 2026-10-09; live headers and `/api/status` re-checked 2026-10-18; the snapshot lists Identity & Access, Container Registry and Chain Access → Chain index, all operational)
 **Review date:** 2026-09-19 (first pass) · re-verified 2026-10-03 · re-verified 2026-10-09 · fix wave 2026-10-18 (0.1.20, released and deployed 2026-10-18) · image build 2026-10-20 (0.1.21); 0.1.25 released 2026-10-30 (Dependency updates (minor and patch groups) and workflow action bumps); 0.1.26 released 2026-10-31 (Shared shell, status dots from ui and accessibility gates); frontend-wave delta review 2026-11-01 (real review of the 2026-10-19 → 2026-11-01 changes; see the delta section) · 2026-11-07 (mainnet-readiness sweep) · 2026-11-08 (brand mark) · 2026-11-12 (AppToolShell)
 **Reviewer:** Internal review
 **Severity ceiling:** Low — no backend, accounts, secrets or writes; the worst case is misleading status text from a compromised probe.
@@ -217,7 +217,7 @@ govulncheck on 2026-10-09 found 11 in Go 1.26.7), and the Dockerfile did not sta
 **Impact:** the served binary carried fixable stdlib advisories; the Dockerfile did not document the
 user it relies on.
 **Remediation / evidence:** the runtime stage is
-`quay.io/meddleware-org/static-server:0.1.7@sha256:2e227311…2379` (Go 1.26.9; as found 2026-10-09; the 0.1.20 image is built on 0.1.8, `sha256:e32cf42b…4000`) and the Dockerfile sets `USER 65534:65534`. The pod runs `runAsNonRoot`
+`quay.io/meddleware/static-server:0.1.7@sha256:2e227311…2379` (Go 1.26.9; as found 2026-10-09; the 0.1.20 image is built on 0.1.8, `sha256:e32cf42b…4000`) and the Dockerfile sets `USER 65534:65534`. The pod runs `runAsNonRoot`
 (uid/gid 65534), `readOnlyRootFilesystem`, `allowPrivilegeEscalation: false`, all capabilities
 dropped, `seccompProfile: RuntimeDefault` and `automountServiceAccountToken: false`; readiness and
 liveness probes hit `/`; requests 5m/16Mi, limits 100m/32Mi; a default-deny ingress NetworkPolicy
@@ -291,9 +291,9 @@ recorded in the repository.
 and Docker Hub consoles. Bounds in place: the actions are pinned by commit SHA, the workflow runs only
 on `v*` tags with `contents: read` (plus `id-token` and `attestations` on the publish job), and the
 cluster verifies the signature. The documented verification command pins the OIDC issuer and the
-identity regexp `https://github.com/meddleware-org/status-ui/.*` (repository-wide, any workflow and
+identity regexp `https://github.com/meddleware-hq/status-ui/.*` (repository-wide, any workflow and
 ref). The cluster check `verify-digests.sh` no longer uses that pattern: since 2026-10-18 its default is
-workflow-anchored (`^https://github\.com/meddleware-org/${name}/\.github/workflows/docker-publish\.yml@refs/tags/v`; 16/16 valid), so only the README command stays repository-wide.
+workflow-anchored (`^https://github\.com/meddleware-hq/${name}/\.github/workflows/docker-publish\.yml@refs/tags/v`; 16/16 valid), so only the README command stays repository-wide.
 Narrowing the README command to the publish workflow and tag refs is in the implementation suggestions.
 
 ### F19 — Chain index health check needs no page change
@@ -594,7 +594,7 @@ linters and html-validate are quality gates, not security evidence.
 - (Done 0.1.20) `npm test` in `node-ci.yml` (F15); the inline-script build check (F21); the container
   probe job (F16).
 - MAY narrow the documented (README) `cosign verify` identity to the publish workflow and tag refs, as `verify-digests.sh` already does, e.g.
-  `--certificate-identity-regexp '^https://github.com/meddleware-org/status-ui/\.github/workflows/docker-publish\.yml@refs/tags/v.*$'`
+  `--certificate-identity-regexp '^https://github.com/meddleware-hq/status-ui/\.github/workflows/docker-publish\.yml@refs/tags/v.*$'`
   (F18).
 - MAY give the Trivy step the same `|| 'meddleware-org'` namespace fallback as the other steps (F13).
 
@@ -642,7 +642,7 @@ linters and html-validate are quality gates, not security evidence.
   F17 re-checked (stays ADJUDICATED), F18 and F20 left (maintainer). Counts: 8/8 tests; 10 RESOLVED,
   1 ADJUDICATED, 2 DEFERRED. Section D: the two code gates ticked; the two maintainer gates stay open.
 - 2026-10-18 — released and deployed (`v0.1.20` = `fe94a6f`, `0.1.20@sha256:8ec62b1b94764ad75843e2aea08b397f082e6907616d05e82a33678e06e8f115`), verified live. Cosign keyless signature verified against the workflow-anchored identity (`verify-digests.sh` 16/16); rollout (`kubectl apply -k`, apps overlay) succeeded; the live page answers 200 with the security headers and the status API reads all components operational (re-read 2026-10-18), consistent with platform-probe 0.1.7's stricter default changing no state. F18 and F20 (maintainer) unchanged.
-- 2026-10-18 — cosign identity: the default identity in `bootstrap/images/verify-digests.sh` is now workflow-anchored (`^https://github\.com/meddleware-org/${name}/\.github/workflows/docker-publish\.yml@refs/tags/v`); all 16 deployed and contingency images verified valid against it (`STRICT=0 bash bootstrap/images/verify-digests.sh`). This audit has no separate cosign finding (the point sits inside F18, DEFERRED for the token inventory), so no disposition changes; the README `cosign verify` command still pins the repository only (`https://github.com/meddleware-org/status-ui/.*`), which is what remains.
+- 2026-10-18 — cosign identity: the default identity in `bootstrap/images/verify-digests.sh` is now workflow-anchored (`^https://github\.com/meddleware-hq/${name}/\.github/workflows/docker-publish\.yml@refs/tags/v`); all 16 deployed and contingency images verified valid against it (`STRICT=0 bash bootstrap/images/verify-digests.sh`). This audit has no separate cosign finding (the point sits inside F18, DEFERRED for the token inventory), so no disposition changes; the README `cosign verify` command still pins the repository only (`https://github.com/meddleware-hq/status-ui/.*`), which is what remains.
 - 2026-10-19 — dependency-bot status checked (read-only): `.github/dependabot.yml` carries the `ignore` rules and the repository has no open Dependabot pull requests (`gh pr list`, 2026-10-19). Versions, findings and gates were not re-examined in this pass.
   - `Dockerfile` on GitHub `main` now pins the `static-server` base at `0.1.9@sha256:af6cc284…edc72` (merged Dependabot docker PR); this repo was not re-released or redeployed for it, so the deployed image is still built on the 0.1.8 base (the stock default CSP added in 0.1.9 is replaced by this repo's own `CONTENT_SECURITY_POLICY`).
   - Dependabot policy encoded in .github/dependabot.yml (majors declined); open PRs merged 2026-10-19
